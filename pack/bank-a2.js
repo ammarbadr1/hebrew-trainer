@@ -9,7 +9,6 @@ const ca=(q_ar,options_ar,e)=>({q_ar,options_ar,answer:0,explain_ar:ev(e)});
 const L=(speaker,gender,de)=>({speaker,gender,de});
 const W=(de,ar)=>({de,ar});
 
-D.BANK.A1=T({
 
 D.BANK.A2=T({
 unitRead:[
