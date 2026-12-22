@@ -1,0 +1,61 @@
+# Puts the Hebrew app together: the shared engine (ammarbadr1/deutsch-trainer) + this repository's pack.
+# Runs after every push here, and every 3 hours to pick up engine changes. If a check fails, nothing is published
+# and the site stays on its last good version.
+name: Build
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: build
+  cancel-in-progress: false
+env:
+  ENGINE_REF: main
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: app
+      - uses: actions/checkout@v4
+        with:
+          repository: ammarbadr1/deutsch-trainer
+          ref: ${{ env.ENGINE_REF }}
+          path: engine
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check that the pack fits the engine
+        run: node engine/tools/check-engine.mjs app
+      - name: Check the lessons and exercises
+        run: node engine/tools/check-course.mjs app
+      - name: Put the app together
+        run: node engine/tools/build-app.mjs app site
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site
+          retention-days: 7
+      - if: ${{ !github.event.repository.private }}
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  # Publishes once the repository is public (free GitHub Pages needs that) and Pages is set to «GitHub Actions».
+  publish:
+    needs: build
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
