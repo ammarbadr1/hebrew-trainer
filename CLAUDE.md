@@ -9,7 +9,7 @@ Fourth app of the family of `ammarbadr1/deutsch-trainer`. This repository holds 
 - `pack/lang.js`: settings, syllabus, topics, sounds. `pack/prompts.js`: texts for Gemini. `course-<level>.js`: lessons.
   `bank-<level>.js`: practice texts. `placement-bank.js`, `pron-bank.js`: level test, pronunciation sentences.
 - `grammar-map.js`, `grammar-kit.js`, `grammar-<level>.js`: lessons of the Grammar Learning Engine (`docs/grammar-engine.md` there).
-  Units without one keep their old grammar cards. Texts there: `'English|German|Arabic'`, always all three.
+  All 48 units (A1–C2) have one. Texts there: `'English|German|Arabic'`, always all three.
 - **Field names are misleading here**: «de» (`title_de`, `q_de`) means «the language taught» and holds Hebrew; «ar»
   (`title_ar`, `q_ar`) means «the learner's language» and holds `'English‖Deutsch‖العربية'`.
 - **Three languages for the learner**: every such string has all three parts, split by `‖`. Wrap the data in `T(...)`
