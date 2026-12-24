@@ -8,6 +8,8 @@ Fourth app of the family of `ammarbadr1/deutsch-trainer`. This repository holds 
   deutsch-trainer and reaches all apps. Only Hebrew content and settings are changed here. Read `docs/engine.md` there.
 - `pack/lang.js`: settings, syllabus, topics, sounds. `pack/prompts.js`: texts for Gemini. `course-<level>.js`: lessons.
   `bank-<level>.js`: practice texts. `placement-bank.js`, `pron-bank.js`: level test, pronunciation sentences.
+- `grammar-map.js`, `grammar-kit.js`, `grammar-<level>.js`: lessons of the Grammar Learning Engine (`docs/grammar-engine.md` there).
+  Units without one keep their old grammar cards. Texts there: `'English|German|Arabic'`, always all three.
 - **Field names are misleading here**: «de» (`title_de`, `q_de`) means «the language taught» and holds Hebrew; «ar»
   (`title_ar`, `q_ar`) means «the learner's language» and holds `'English‖Deutsch‖العربية'`.
 - **Three languages for the learner**: every such string has all three parts, split by `‖`. Wrap the data in `T(...)`
@@ -30,5 +32,6 @@ With deutsch-trainer cloned next to this folder:
 
     node ../deutsch-trainer/tools/check-engine.mjs .
     node ../deutsch-trainer/tools/check-course.mjs .
+    node ../deutsch-trainer/tools/check-grammar.mjs .
     node ../deutsch-trainer/tools/build-app.mjs . /tmp/site     # the folder must be empty
     (cd /tmp/site && python3 -m http.server)
