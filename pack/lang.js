@@ -29,7 +29,7 @@ const UI={
 Object.assign(LANG,{
   code:'he',bcp:'he-IL',voiceRe:/^(he|iw)/i,name:'Hebrew',greeting:'שָׁלוֹם! מַה שְּׁלוֹמְךָ הַיּוֹם?',
   /* store and col must never change once the app is published. version: raise it with every release of this pack */
-  app:{id:'hebrew-trainer',title:T('Hebrew Coach‖Hebräisch-Coach‖مدرّبك للعبرية'),tagline:'Learn Hebrew',store:'he',col:'he_',shareFile:'hebrew-lesson.jpg',repo:'ammarbadr1/hebrew-trainer',site:'https://ammarbadr1.github.io/hebrew-trainer/',version:4,
+  app:{id:'hebrew-trainer',title:T('Hebrew Coach‖Hebräisch-Coach‖مدرّبك للعبرية'),tagline:'Learn Hebrew',store:'he',col:'he_',shareFile:'hebrew-lesson.jpg',repo:'ammarbadr1/hebrew-trainer',site:'https://ammarbadr1.github.io/hebrew-trainer/',version:5,
     index:{title:'Hebrew Coach',description:'Learn Modern Hebrew from A1 to C2, with explanations in Arabic, German and English: lessons, conversation, review cards and pronunciation.',tag:'מְדַבְּרִים עִבְרִית',writePlaceholder:'כתבו כאן בעברית …',graphPlaceholder:'ספר, הלך, יפה …',wordPlaceholder:'פְּגִישָׁה',themeColor:'#1d4e89',fonts:'IBM+Plex+Sans+Hebrew:wght@400;600;700&family=Gveret+Levin'}},
   has:{exam:false,bridge:false,alphabet:true,pronlab:true,stories:true,dictionary:false},
   tf:['נָכוֹן','לֹא נָכוֹן'],
